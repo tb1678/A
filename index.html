@@ -1,1 +1,1772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国古代数理科技时间线 - 数理之光</title>
+    <style>
+        :root {
+            --bg: #fdf8f0;
+            --paper: #fefcf7;
+            --text: #2c2416;
+            --text-light: #5c4e3a;
+            --line: #8b5e3c;
+            --gold: #b8860b;
+            --gold-light: #d4a745;
+            --red: #8b2500;
+            --red-light: #c44d34;
+            --math: #1a5c7a;
+            --astronomy: #7a4a1a;
+            --physics: #2d6a4f;
+            --calc: #8b4513;
+            --card-shadow: 0 4px 20px rgba(60, 30, 10, 0.10);
+            --card-hover-shadow: 0 8px 32px rgba(60, 30, 10, 0.18);
+            --modal-overlay: rgba(20, 12, 4, 0.7);
+            --tag-obscure: #d4641a;
+            --tag-highlight: #c8a84c;
+            --scrollbar-thumb: #c4a882;
+            --scrollbar-track: #ede4d4;
+            --font-heading: 'STSong', 'Songti SC', 'Noto Serif SC', 'SimSun', '华文宋体', 'KaiTi', '楷体', serif;
+            --font-body: 'STKaiti', 'KaiTi SC', 'KaiTi', '楷体', 'STSong', 'Songti SC', 'SimSun', serif;
+            --font-ui: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'STHeiti', sans-serif;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 20% 5%, rgba(200, 160, 100, 0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 95%, rgba(160, 120, 70, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(180, 140, 90, 0.03) 0%, transparent 70%);
+            background-attachment: fixed;
+        }
+
+        /* 顶部装饰边框 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg,
+                    transparent 0%, var(--gold-light) 15%, var(--red) 30%, var(--gold) 50%, var(--red-light) 70%, var(--gold-light) 85%, transparent 100%);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        /* ========== 头部区域 ========== */
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(253, 248, 240, 0.98) 0%, rgba(253, 248, 240, 0.85) 80%, transparent 100%);
+            z-index: 10;
+        }
+        .header .main-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #3c1f0a;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(180, 130, 60, 0.2);
+        }
+        .header .subtitle {
+            font-family: var(--font-ui);
+            font-size: 0.95rem;
+            color: var(--text-light);
+            letter-spacing: 0.08em;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+        .header .accent-line {
+            display: block;
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+            margin: 14px auto 0;
+            border-radius: 1px;
+            opacity: 0.7;
+        }
+
+        /* ========== 控制栏 ========== */
+        .controls {
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+            background: rgba(254, 252, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(160, 120, 70, 0.2);
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px 16px;
+            box-shadow: 0 2px 16px rgba(60, 30, 10, 0.06);
+            transition: all 0.3s;
+        }
+        .controls.scrolled {
+            box-shadow: 0 4px 24px rgba(60, 30, 10, 0.12);
+            border-bottom-color: rgba(160, 120, 70, 0.35);
+        }
+
+        /* 分类筛选按钮 */
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .filter-btn {
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            padding: 7px 16px;
+            border: 1.5px solid #d4c4a8;
+            border-radius: 22px;
+            cursor: pointer;
+            background: var(--paper);
+            color: var(--text-light);
+            transition: all 0.25s;
+            white-space: nowrap;
+            letter-spacing: 0.03em;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .filter-btn:hover {
+            border-color: var(--gold);
+            color: #5a3a10;
+            background: #fef9f0;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 12px rgba(160, 110, 40, 0.15);
+        }
+        .filter-btn.active {
+            background: #4a2810;
+            color: #fdf5e8;
+            border-color: #4a2810;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(60, 20, 5, 0.25);
+            letter-spacing: 0.05em;
+        }
+        .filter-btn .count {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-left: 2px;
+        }
+        .filter-btn.active .count {
+            opacity: 1;
+        }
+        .filter-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            margin-right: 4px;
+            vertical-align: middle;
+            position: relative;
+            top: -1px;
+        }
+        .dot-math {
+            background: #2980b9;
+        }
+        .dot-astronomy {
+            background: #d4842a;
+        }
+        .dot-physics {
+            background: #27ae60;
+        }
+        .dot-calc {
+            background: #9b5a2a;
+        }
+        .dot-obscure {
+            background: #e8741a;
+        }
+
+        /* 搜索框 */
+        .search-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            padding: 8px 36px 8px 14px;
+            border: 1.5px solid #d4c4a8;
+            border-radius: 22px;
+            background: var(--paper);
+            color: var(--text);
+            width: 180px;
+            transition: all 0.3s;
+            letter-spacing: 0.03em;
+            outline: none;
+        }
+        .search-input:focus {
+            border-color: var(--gold);
+            width: 220px;
+            box-shadow: 0 0 0 3px rgba(180, 130, 40, 0.08);
+        }
+        .search-input::placeholder {
+            color: #c4b8a4;
+        }
+        .search-clear {
+            position: absolute;
+            right: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #b8a890;
+            background: none;
+            border: none;
+            padding: 4px 6px;
+            border-radius: 50%;
+            transition: all 0.2s;
+            line-height: 1;
+            display: none;
+        }
+        .search-clear.visible {
+            display: block;
+        }
+        .search-clear:hover {
+            color: #6b4226;
+            background: rgba(160, 120, 60, 0.1);
+        }
+
+        /* 年代跳转 */
+        .era-jump {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+        }
+        .era-btn {
+            font-family: var(--font-ui);
+            font-size: 0.78rem;
+            padding: 5px 11px;
+            border: 1px solid #e0d4bc;
+            border-radius: 16px;
+            cursor: pointer;
+            background: #fdf9f2;
+            color: #6b5640;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.04em;
+            user-select: none;
+        }
+        .era-btn:hover {
+            background: #fef5e8;
+            border-color: #c8a870;
+            color: #4a2a10;
+            transform: translateY(-1px);
+        }
+        .era-btn.highlight-pulse {
+            animation: eraPulse 0.6s ease-out;
+        }
+        @keyframes eraPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(200, 150, 60, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(200, 150, 60, 0);
+            }
+        }
+
+        .badge-obscure-toggle {
+            font-family: var(--font-ui);
+            font-size: 0.78rem;
+            padding: 6px 13px;
+            border: 1.5px dashed #d4a060;
+            border-radius: 18px;
+            cursor: pointer;
+            background: #fff9f0;
+            color: #9b5a20;
+            transition: all 0.25s;
+            white-space: nowrap;
+            letter-spacing: 0.03em;
+            user-select: none;
+        }
+        .badge-obscure-toggle:hover {
+            background: #fff3e0;
+            border-color: #c87830;
+            box-shadow: 0 2px 8px rgba(180, 100, 30, 0.18);
+        }
+        .badge-obscure-toggle.active {
+            background: #fdf0df;
+            border-style: solid;
+            border-color: #c87830;
+            font-weight: 600;
+        }
+        .badge-obscure-toggle .icon-spark {
+            display: inline-block;
+            animation: sparkle 1.2s ease-in-out infinite;
+        }
+        @keyframes sparkle {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 0.6;
+            }
+        }
+
+        /* ========== 时间线主体 ========== */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 30px 60px;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg,
+                    transparent 0%,
+                    #c4a070 3%,
+                    #8b5e3c 25%,
+                    #6b3a20 50%,
+                    #8b5e3c 75%,
+                    #c4a070 97%,
+                    transparent 100%);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            z-index: 0;
+        }
+        .timeline-line-glow {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse at center,
+                    rgba(200, 150, 80, 0.08) 0%,
+                    transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* 时间线节点 */
+        .tl-item {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .tl-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .tl-item.hidden-by-filter {
+            display: none;
+        }
+        .tl-item.hidden-by-search {
+            display: none;
+        }
+        .tl-item.left {
+            flex-direction: row;
+            padding-right: calc(50% + 28px);
+        }
+        .tl-item.right {
+            flex-direction: row-reverse;
+            padding-left: calc(50% + 28px);
+        }
+
+        /* 节点圆点 */
+        .tl-dot-wrap {
+            position: absolute;
+            left: 50%;
+            top: 18px;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            pointer-events: none;
+        }
+        .tl-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            border: 3px solid #fdf8f0;
+            box-shadow: 0 0 0 3px #8b5e3c, 0 0 14px rgba(140, 80, 30, 0.35);
+            transition: all 0.35s;
+            cursor: pointer;
+            pointer-events: auto;
+            position: relative;
+        }
+        .tl-dot:hover {
+            transform: scale(1.5);
+            box-shadow: 0 0 0 4px #6b3a20, 0 0 22px rgba(160, 90, 30, 0.55);
+        }
+        .tl-dot.dot-math-type {
+            background: #3498db;
+            box-shadow: 0 0 0 3px #1a5c7a, 0 0 14px rgba(30, 80, 120, 0.35);
+        }
+        .tl-dot.dot-astronomy-type {
+            background: #e8963c;
+            box-shadow: 0 0 0 3px #7a4a1a, 0 0 14px rgba(130, 70, 20, 0.35);
+        }
+        .tl-dot.dot-physics-type {
+            background: #3cb878;
+            box-shadow: 0 0 0 3px #1e5a38, 0 0 14px rgba(25, 90, 50, 0.35);
+        }
+        .tl-dot.dot-calc-type {
+            background: #c07840;
+            box-shadow: 0 0 0 3px #6b3a18, 0 0 14px rgba(100, 50, 20, 0.35);
+        }
+        .tl-dot.dot-obscure-highlight {
+            animation: dotGlow 2s ease-in-out infinite;
+        }
+        @keyframes dotGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 0 3px #8b5e3c, 0 0 14px rgba(140, 80, 30, 0.35);
+            }
+            50% {
+                box-shadow: 0 0 0 5px #d4842a, 0 0 26px rgba(220, 120, 30, 0.7);
+            }
+        }
+
+        /* 卡片 */
+        .tl-card {
+            background: var(--paper);
+            border-radius: 10px;
+            padding: 16px 20px;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(180, 150, 110, 0.25);
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            min-width: 200px;
+        }
+        .tl-card:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-3px);
+            border-color: rgba(180, 130, 60, 0.5);
+        }
+        .tl-card .card-era {
+            font-family: var(--font-ui);
+            font-size: 0.75rem;
+            color: #9b7a5a;
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        .tl-card .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            color: #3c1f0a;
+            margin-bottom: 4px;
+            letter-spacing: 0.03em;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .tl-card .card-figure {
+            font-size: 0.85rem;
+            color: #6b4e30;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        .tl-card .card-brief {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .tl-card .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 8px;
+        }
+        .card-tag {
+            font-family: var(--font-ui);
+            font-size: 0.68rem;
+            padding: 2px 9px;
+            border-radius: 10px;
+            letter-spacing: 0.04em;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .tag-category {
+            background: #f0e8d8;
+            color: #5a3e20;
+        }
+        .tag-obscure {
+            background: #fef0e0;
+            color: #c8551a;
+            border: 1px dashed #e0a060;
+            animation: subtlePulse 2.5s ease-in-out infinite;
+        }
+        @keyframes subtlePulse {
+            0%,
+            100% {
+                opacity: 0.85;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .card-click-hint {
+            font-family: var(--font-ui);
+            font-size: 0.7rem;
+            color: #b8a080;
+            text-align: right;
+            margin-top: 6px;
+            letter-spacing: 0.04em;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .tl-card:hover .card-click-hint {
+            opacity: 1;
+        }
+
+        /* ========== 弹窗 ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--modal-overlay);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-dialog {
+            background: #fefcf7;
+            border-radius: 14px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(20, 10, 4, 0.5);
+            position: relative;
+            border: 1px solid rgba(180, 140, 90, 0.4);
+            transform: translateY(20px) scale(0.96);
+            transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .modal-overlay.open .modal-dialog {
+            transform: translateY(0) scale(1);
+        }
+        .modal-header {
+            padding: 20px 24px 14px;
+            border-bottom: 1px solid #e8dcc8;
+            position: sticky;
+            top: 0;
+            background: #fefcf7;
+            z-index: 5;
+            border-radius: 14px 14px 0 0;
+        }
+        .modal-header .modal-category {
+            font-family: var(--font-ui);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            color: #9b7a5a;
+            margin-bottom: 2px;
+        }
+        .modal-header .modal-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: #2c1806;
+            letter-spacing: 0.04em;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .modal-header .modal-era-figure {
+            font-size: 0.9rem;
+            color: #6b4e30;
+            margin-top: 2px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #d4c4a8;
+            background: #fdf8f0;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #8b7355;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 6;
+            line-height: 1;
+        }
+        .modal-close:hover {
+            background: #f5e8d5;
+            color: #4a2810;
+            border-color: #b89060;
+            transform: rotate(90deg);
+        }
+        .modal-body {
+            padding: 18px 24px 24px;
+        }
+        .modal-section {
+            margin-bottom: 16px;
+        }
+        .modal-section h4 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: #4a2810;
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+            border-left: 3px solid var(--gold);
+            padding-left: 10px;
+        }
+        .modal-section p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.75;
+            text-align: justify;
+        }
+        .modal-section .highlight-box {
+            background: #fdf5e8;
+            border-left: 4px solid #d4a040;
+            padding: 10px 14px;
+            border-radius: 0 8px 8px 0;
+            margin: 8px 0;
+            font-size: 0.85rem;
+            color: #5a3a15;
+            line-height: 1.6;
+        }
+        .modal-nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 24px 20px;
+            gap: 10px;
+        }
+        .modal-nav-btn {
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: 1px solid #d4c4a8;
+            background: #fdf8f0;
+            color: #5a3e20;
+            transition: all 0.25s;
+            letter-spacing: 0.03em;
+        }
+        .modal-nav-btn:hover {
+            background: #f5e8d5;
+            border-color: #b89060;
+        }
+        .modal-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* 滚动条 */
+        .modal-dialog::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-dialog::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 3px;
+        }
+        .modal-dialog::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 3px;
+        }
+        body::-webkit-scrollbar {
+            width: 7px;
+        }
+        body::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+        body::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 4px;
+        }
+
+        /* ========== 底部 ========== */
+        .footer {
+            text-align: center;
+            padding: 30px 20px 40px;
+            color: #b8a080;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            border-top: 1px solid rgba(180, 150, 100, 0.2);
+            margin-top: 20px;
+        }
+        .footer .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+            font-family: var(--font-ui);
+        }
+        .footer .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .footer .stat-num {
+            font-weight: 700;
+            color: #5a3a15;
+            font-size: 1.1rem;
+        }
+
+        /* 回到顶部 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #4a2810;
+            color: #fdf5e8;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s;
+            box-shadow: 0 4px 14px rgba(40, 15, 5, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .back-to-top.visible {
+            opacity: 0.85;
+            pointer-events: auto;
+        }
+        .back-to-top:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(40, 15, 5, 0.45);
+        }
+
+        /* 搜索结果高亮 */
+        .tl-card.search-highlight {
+            border-color: #d4a040 !important;
+            box-shadow: 0 0 0 4px rgba(200, 150, 40, 0.2) !important;
+            animation: highlightFade 1.5s ease-out;
+        }
+        @keyframes highlightFade {
+            0% {
+                box-shadow: 0 0 0 8px rgba(200, 150, 40, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 0 4px rgba(200, 150, 40, 0.2);
+            }
+        }
+        .search-match-mark {
+            background: #fde8a0;
+            padding: 1px 3px;
+            border-radius: 2px;
+            font-weight: 600;
+        }
+
+        /* 空状态 */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #b8a080;
+            font-family: var(--font-ui);
+            display: none;
+        }
+        .no-results.visible {
+            display: block;
+        }
+        .no-results .icon-empty {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 24px;
+                transform: none;
+            }
+            .timeline-line-glow {
+                left: 24px;
+                transform: none;
+            }
+            .tl-item.left,
+            .tl-item.right {
+                flex-direction: row;
+                padding-left: 52px;
+                padding-right: 10px;
+            }
+            .tl-dot-wrap {
+                left: 24px;
+            }
+            .tl-card {
+                max-width: 100%;
+            }
+            .controls {
+                padding: 10px 12px;
+                gap: 6px 10px;
+            }
+            .search-input {
+                width: 130px;
+            }
+            .search-input:focus {
+                width: 160px;
+            }
+            .filter-btn {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+            }
+            .era-btn {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            .modal-dialog {
+                max-width: 95vw;
+                max-height: 80vh;
+            }
+            .modal-header .modal-title {
+                font-size: 1.2rem;
+            }
+            .header .main-title {
+                font-size: 1.6rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .tl-card {
+                padding: 12px 14px;
+            }
+            .tl-card .card-title {
+                font-size: 1rem;
+            }
+            .filter-group {
+                gap: 3px;
+            }
+            .filter-btn {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                border-radius: 14px;
+            }
+            .search-input {
+                width: 100px;
+                font-size: 0.75rem;
+            }
+            .search-input:focus {
+                width: 130px;
+            }
+            .controls {
+                gap: 4px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 头部 -->
+    <header class="header">
+        <h1 class="main-title">数 理 之 光</h1>
+        <p class="subtitle">中国古代数学·天文·物理·算学 科技时间线</p>
+        <span class="accent-line"></span>
+    </header>
+
+    <!-- 控制栏 -->
+    <nav class="controls" id="controls">
+        <div class="filter-group" id="filterGroup">
+            <button class="filter-btn active" data-filter="all">
+                <span class="filter-dot" style="background:#5a3a15;"></span>全部<span class="count" id="countAll"></span>
+            </button>
+            <button class="filter-btn" data-filter="数学">
+                <span class="filter-dot dot-math"></span>数学<span class="count" id="countMath"></span>
+            </button>
+            <button class="filter-btn" data-filter="天文">
+                <span class="filter-dot dot-astronomy"></span>天文<span class="count" id="countAstronomy"></span>
+            </button>
+            <button class="filter-btn" data-filter="物理">
+                <span class="filter-dot dot-physics"></span>物理<span class="count" id="countPhysics"></span>
+            </button>
+            <button class="filter-btn" data-filter="算学">
+                <span class="filter-dot dot-calc"></span>算学<span class="count" id="countCalc"></span>
+            </button>
+        </div>
+        <div class="search-wrap">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 搜索人物、技术…" autocomplete="off">
+            <button class="search-clear" id="searchClear" title="清除搜索">✕</button>
+        </div>
+        <button class="badge-obscure-toggle" id="obscureToggle" title="高亮显示冷门科技成就">
+            <span class="icon-spark">✦</span> 冷门瑰宝
+        </button>
+        <div class="era-jump" id="eraJump">
+            <button class="era-btn" data-era="先秦">先秦</button>
+            <button class="era-btn" data-era="汉魏">汉魏</button>
+            <button class="era-btn" data-era="隋唐">隋唐</button>
+            <button class="era-btn" data-era="宋元">宋元</button>
+            <button class="era-btn" data-era="明清">明清</button>
+        </div>
+    </nav>
+
+    <!-- 时间线容器 -->
+    <main class="timeline-container" id="timelineContainer">
+        <div class="timeline-line"></div>
+        <div class="timeline-line-glow"></div>
+        <!-- JS动态填充 -->
+    </main>
+
+    <!-- 空结果提示 -->
+    <div class="no-results" id="noResults">
+        <span class="icon-empty">📜</span>
+        <p>未找到匹配的科技成就，请调整筛选条件或搜索关键词。</p>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-dialog" id="modalDialog">
+            <div class="modal-header">
+                <span class="modal-category" id="modalCategory"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-era-figure" id="modalEraFigure"></p>
+                <button class="modal-close" id="modalClose" title="关闭">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-nav">
+                <button class="modal-nav-btn" id="modalPrev">← 上一条</button>
+                <button class="modal-nav-btn" id="modalNext">下一条 →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 回到顶部 -->
+    <button class="back-to-top" id="backToTop" title="回到顶部">↑</button>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="stats">
+            <span class="stat-item">📊 收录成就：<span class="stat-num" id="statTotal">0</span> 项</span>
+            <span class="stat-item">✨ 冷门瑰宝：<span class="stat-num" id="statObscure">0</span> 项</span>
+            <span class="stat-item">📐 跨越年代：<span class="stat-num">公元前30世纪 ~ 公元19世纪</span></span>
+        </div>
+        <p>打破"中国古代只有经验、没有算法"的认知误区 · 致敬先贤智慧</p>
+    </footer>
+
+    <script>
+        (function() {
+            // ==================== 数据定义 ====================
+            const timelineData = [{
+                id: 1,
+                year: -3000,
+                yearDisplay: '约公元前30世纪',
+                dynasty: '上古时期',
+                title: '结绳记事与刻划符号',
+                category: '算学',
+                figure: '上古先民',
+                brief: '中国先民使用绳结和刻划符号记录数量，奠定数字概念的基础。',
+                principle: '结绳记事是原始社会的一种计数与信息记录方式。通过在绳索上打结来表示数量——"事大，大结其绳；事小，小结其绳"。不同的绳结大小、间距和颜色代表不同的含义。刻划符号则是在骨片、陶器上刻下线条来记录数字，如一道竖线代表"一"，这是文字和数字符号的原始形态。这种具象化的计数方式，表明中国先民在远古时期就已经发展出了抽象的数量概念。',
+                value: '标志着人类从具体事物中抽象出"数"的概念，是数学思维的起源。西安半坡遗址出土的陶器上已发现刻划符号，其中包含表示数字的线条。',
+                isObscure: false,
+                refs: '《周易·系辞下》："上古结绳而治，后世圣人易之以书契。"'
+            }, {
+                id: 2,
+                year: -1600,
+                yearDisplay: '约公元前16世纪',
+                dynasty: '商代',
+                title: '甲骨文中的十进制数字',
+                category: '数学',
+                figure: '商代贞人',
+                brief: '甲骨文中已出现完整的十进制计数系统，包含从一到万的数字记录。',
+                principle: '殷墟出土的甲骨文中，已经有了从"一"到"十"以及"百""千""万"的完整十进制数字体系。商人使用一套独特的数字符号进行记录，如"一"为一横、"十"为一竖等。甲骨文中还出现了"三万"这样的大数记载（如"登妇好三千，登旅万"），表明商人已经掌握了十进制位值概念。十进制是中国数学对世界最重要的贡献之一。',
+                value: '证明中国在公元前16世纪就已建立起成熟的十进制计数法，早于多数文明。十进制使大数运算成为可能，为后世数学发展奠定了数制基础。',
+                isObscure: false,
+                refs: '殷墟甲骨文合集，如《甲骨文合集》10405等片记载了数字。'
+            }, {
+                id: 3,
+                year: -500,
+                yearDisplay: '约公元前5世纪',
+                dynasty: '春秋战国',
+                title: '算筹与筹算制度',
+                category: '算学',
+                figure: '先秦数学家',
+                brief: '以竹木细棍为工具的筹算体系成熟，支持四则运算、开方等复杂计算。',
+                principle: '算筹是一种长约13-14厘米的竹制或木制细棍。筹算时，将算筹在平面上排列成纵式和横式两种形式来表示数字：纵式表示个位、百位、万位等，横式表示十位、千位等，交替使用以避免混淆。1-9分别用不同的筹形表示（如"一"为1根竖筹，"二"为2根竖筹……"六"为1根横筹上加1根竖筹等）。通过移动算筹的位置，可以进行加减乘除、开平方、开立方甚至解方程等运算。筹算是一种高度发达的"硬件计算"系统。',
+                value: '筹算是中国古代数学的运算基础，其"位置制"思想与今天的十进制位值体系完全一致。九章算术中的所有算法都是基于筹算来描述的。算筹的使用延续了近两千年。',
+                isObscure: false,
+                refs: '《孙子算经》详细记载了筹算的布列规则。'
+            }, {
+                id: 4,
+                year: -450,
+                yearDisplay: '约公元前5-前4世纪',
+                dynasty: '春秋战国',
+                title: '《墨经》光学八条',
+                category: '物理',
+                figure: '墨子（墨翟）及其弟子',
+                brief: '世界上最早的系统性光学实验记录，包含小孔成像、镜面反射等八条光学定律。',
+                principle: '《墨经》中记载了八条关于光学的系统论述：(1)光的直线传播——"光之人，煦若射"；(2)小孔成像——通过暗匣实验证明光沿直线传播，形成倒立影像；(3)平面镜成像；(4)凹面镜成像规律（焦点内外成像不同）；(5)凸面镜成像规律；(6)影子形成的原因；(7)光与影的关系；(8)光的反射。墨家通过实验方法总结光学规律，其中小孔成像实验与后世照相机的原理完全相同。这是世界上最早的光学实验科学文献。',
+                value: '《墨经》光学八条是科学实验方法的先驱，比欧洲的光学研究早约两千年。它证明中国古代不仅有经验观察，更有系统的实验科学和理论总结。',
+                isObscure: true,
+                refs: '《墨子·经下》《墨子·经说下》。李约瑟称其为"古代世界最珍贵的光学遗产"。'
+            }, {
+                id: 5,
+                year: -300,
+                yearDisplay: '约公元前3世纪',
+                dynasty: '战国',
+                title: '《考工记》中的物理与数学',
+                category: '物理',
+                figure: '齐国工匠（官方编纂）',
+                brief: '记载了青铜合金配比、车轮滚动摩擦、声音共振等物理知识及数学比例。',
+                principle: '《考工记》详细记录了六种青铜合金（六齐）的铜锡配比，不同配比对应不同硬度和用途——这是材料科学的早期实践。书中还讨论了车轮的滚动摩擦问题，指出轮子越大、接触面越小则越省力；记载了利用共振原理校正乐器音准的方法；在数学方面，书中大量使用分数和比例来描述工艺标准，如"三分其长，二在前，一在后"等精确的量化表述。',
+                value: '《考工记》展示了先秦工匠将数学和物理原理系统应用于工程实践的能力，其中合金配比的记载是世界上最早的合金成分标准。',
+                isObscure: true,
+                refs: '《周礼·考工记》，成书于战国时期，是中国最早的工程技术专著。'
+            }, {
+                id: 6,
+                year: -100,
+                yearDisplay: '约公元前1世纪',
+                dynasty: '西汉',
+                title: '《周髀算经》与勾股定理',
+                category: '数学',
+                figure: '佚名（相传为周公、商高对话）',
+                brief: '中国最早记载勾股定理（毕达哥拉斯定理）的数学著作，并用于天文测量。',
+                principle: '《周髀算经》开篇记载了周公与商高的对话，商高说："故折矩以为句广三，股修四，径隅五。"即勾三股四弦五——这是勾股定理的一个特例。书中进一步将勾股定理推广用于天文测量，提出"勾股测量法"：利用直角三角形的边长比例关系来测算太阳的高度和距离。虽然测量结果因地球曲率而不准确，但其数学方法是完全正确的。书中还包含了复杂的分数运算。',
+                value: '《周髀算经》证明中国在公元前1世纪就已掌握勾股定理，并将其应用于实际测量。书中"勾股"一词沿用至今。',
+                isObscure: false,
+                refs: '《周髀算经》卷上。该书也是中国最早的数理天文学著作。'
+            }, {
+                id: 7,
+                year: 100,
+                yearDisplay: '约公元1世纪',
+                dynasty: '东汉',
+                title: '《九章算术》——东方数学经典',
+                category: '数学',
+                figure: '张苍、耿寿昌等整理',
+                brief: '中国古代数学的巅峰之作，系统收录246个数学问题及解法，涵盖分数、负数、方程等。',
+                principle: '《九章算术》分为九章：(1)方田——分数四则运算和面积计算；(2)粟米——比例问题；(3)衰分——按比例分配；(4)少广——开平方、开立方；(5)商功——体积计算；(6)均输——复杂的比例分配；(7)盈不足——盈亏问题（双假设法）；(8)方程——线性方程组解法（使用"方程术"，即矩阵运算的雏形）；(9)勾股——勾股定理应用。书中首次系统使用了负数（以红色算筹表示正数、黑色表示负数），并给出了正负数加减法则，这是世界上最早的负数系统记载。',
+                value: '《九章算术》是中国古代数学的基石，影响了此后近两千年的东亚数学发展。其中负数、线性方程组解法、双假设法等成就领先世界。李约瑟评价其为"东方数学的圣经"。',
+                isObscure: false,
+                refs: '《九章算术》定型于东汉，刘徽于公元263年为其作注。'
+            }, {
+                id: 8,
+                year: 132,
+                yearDisplay: '公元132年',
+                dynasty: '东汉',
+                title: '张衡地动仪——地震检测',
+                category: '物理',
+                figure: '张衡',
+                brief: '世界上第一台地震检测仪器，利用惯性原理感知远方地震方向。',
+                principle: '地动仪以精铜铸成，形似酒樽，外壁有八条龙，分别对应八个方向，龙口含铜珠。内部设有一根"都柱"（惯性摆锤），地震时地面震动使都柱倾斜，触发对应方向的机关，龙口铜珠落入下方蟾蜍口中，发出声响报警。其核心物理原理是惯性——都柱因惯性保持静止而相对仪器外壳发生位移，从而检测到地震波。据记载，地动仪曾成功检测到千里之外的陇西地震。',
+                value: '张衡地动仪是世界上最早的惯性传感仪器，其设计思想——利用惯性检测震动——与现代地震仪原理相通。张衡还提出了"浑天说"宇宙模型并制造了浑天仪。',
+                isObscure: false,
+                refs: '《后汉书·张衡列传》详细记载了地动仪的构造和一次成功检测记录。'
+            }, {
+                id: 9,
+                year: 263,
+                yearDisplay: '公元263年',
+                dynasty: '魏晋',
+                title: '刘徽"割圆术"——极限思想的萌芽',
+                category: '数学',
+                figure: '刘徽',
+                brief: '用圆内接正多边形无限逼近圆周的方法计算圆周率，蕴含极限思想。',
+                principle: '刘徽在《九章算术注》中创立了"割圆术"：从圆内接正六边形开始，不断倍增边数（正12边形、正24边形……正192边形），计算每个正多边形的面积来逼近圆面积。他指出："割之弥细，所失弥少。割之又割，以至于不可割，则与圆周合体而无所失矣。"——这明确表达了极限思想：当分割无限进行时，多边形面积趋近于圆面积。通过计算正192边形的面积，刘徽得到圆周率π≈3.1416（"徽率"）。他还证明了圆面积公式S=πr²。',
+                value: '割圆术蕴含的极限思想是微积分学的先声，比欧洲的穷竭法更为清晰。刘徽的方法论显示了高度的抽象思维能力，打破了"中国古代没有严格数学证明"的偏见。',
+                isObscure: false,
+                refs: '刘徽《九章算术注·方田章》。'
+            }, {
+                id: 10,
+                year: 480,
+                yearDisplay: '约公元480年',
+                dynasty: '南北朝',
+                title: '祖冲之圆周率——精确到小数点后七位',
+                category: '数学',
+                figure: '祖冲之',
+                brief: '将圆周率精确到3.1415926-3.1415927之间，这一精度保持了近千年世界纪录。',
+                principle: '祖冲之沿用了刘徽的割圆术方法，但将计算推进到了惊人的正24576边形。他得出圆周率π在3.1415926到3.1415927之间，并给出了两个实用近似值：约率22/7和密率355/113。密率355/113是一个极其精巧的分数近似（误差小于0.00000027），直到公元16世纪才被欧洲数学家重新发现。计算正24576边形的边长需要反复进行开平方运算，每次都要精确到小数点后十几位，工作量极为庞大。',
+                value: '祖冲之的圆周率精度保持了近1000年的世界纪录（直到15世纪阿拉伯数学家阿尔·卡西才超越）。密率355/113是分母在16604以内的最佳有理逼近。',
+                isObscure: false,
+                refs: '《隋书·律历志》记载了祖冲之的圆周率成果。其数学著作《缀术》已失传。'
+            }, {
+                id: 11,
+                year: 500,
+                yearDisplay: '约公元5-6世纪',
+                dynasty: '南北朝',
+                title: '祖暅原理——卡瓦列里原理的先声',
+                category: '数学',
+                figure: '祖暅（祖冲之之子）',
+                brief: '提出"幂势既同，则积不容异"的几何原理，比欧洲卡瓦列里原理早约1100年。',
+                principle: '祖暅原理表述为："幂势既同，则积不容异。"意思是：如果两个立体在任意相同高度处的截面积都相等，那么它们的体积必定相等。这等价于现代微积分中的"截面法"求体积。祖暅用这一原理成功推导出了球的体积公式V=(4/3)πr³（刘徽已提出球体积问题但未能解决，祖暅完成了证明）。欧洲直到17世纪才由意大利数学家卡瓦列里提出了相同的原理。',
+                value: '祖暅原理是微积分思想的又一重要先声，证明中国古代数学在几何求积方面达到了极高水准。该原理以"卡瓦列里原理"之名在世界数学史上广为人知，但祖暅的发现早了约1100年。',
+                isObscure: true,
+                refs: '祖暅原理记载于李淳风《九章算术注》引述中。祖暅的著作大多散佚。'
+            }, {
+                id: 12,
+                year: 725,
+                yearDisplay: '公元725年',
+                dynasty: '唐代',
+                title: '一行测量子午线长度',
+                category: '天文',
+                figure: '一行（僧一行，俗名张遂）',
+                brief: '世界上第一次用科学方法实测子午线一度弧长，验证了"地球是圆的"并推算其大小。',
+                principle: '一行组织了大规模的全国天文大地测量，在河南等地选取了约300公里长的南北基线，通过观测同一时刻太阳影长（圭表测影）和北极星高度的差异，计算出南北两地纬度差约为1.5度，距离约为351唐里（约167公里），从而推算出子午线1度弧长约为233公里（现代值为111公里，一行的误差主要源于距离测量不够精确）。这是人类历史上第一次用实测方法验证子午线长度。',
+                value: '一行的测量工作是有组织、有计划的科学实践，比阿拉伯人的子午线测量早约一个世纪。他还编制了《大衍历》，发明了"不等间距二次内插法"进行天文计算。',
+                isObscure: true,
+                refs: '《旧唐书·天文志》《新唐书·天文志》详细记载了这次测量。'
+            }, {
+                id: 13,
+                year: 1088,
+                yearDisplay: '约公元1088年',
+                dynasty: '北宋',
+                title: '沈括《梦溪笔谈》——隙积术与高阶等差级数',
+                category: '数学',
+                figure: '沈括',
+                brief: '创立"隙积术"求解堆垛体个数问题，这是高阶等差级数求和的先驱。',
+                principle: '隙积术解决的是堆垛问题：将物品（如酒坛）堆成棱台形状，如何计算总数？这本质上是求一个高阶等差数列的和。沈括给出了精确的求和公式，例如对于底层为a×b个、顶层为c×d个的堆垛，总数为n/6[(2a+c)b+(2c+a)d+(b-d)]等。这类问题在西方直到17世纪才被系统研究。沈括在《梦溪笔谈》中还记载了磁偏角现象（比哥伦布早400年）、化石成因的正确推断、以及许多工程技术。',
+                value: '隙积术是组合数学和高阶等差级数求和的早期成果，展示了沈括卓越的数学洞察力。《梦溪笔谈》被李约瑟称为"中国科学史上的里程碑"。',
+                isObscure: true,
+                refs: '沈括《梦溪笔谈》卷十八·技艺。'
+            }, {
+                id: 14,
+                year: 1247,
+                yearDisplay: '公元1247年',
+                dynasty: '南宋',
+                title: '秦九韶《数书九章》——大衍求一术与中国剩余定理',
+                category: '数学',
+                figure: '秦九韶',
+                brief: '系统解决了一次同余方程组问题，其解法"大衍求一术"即中国剩余定理。',
+                principle: '大衍求一术解决的是"物不知数"问题：一个数被多个数除各有余数，求这个数。例如："今有物不知其数，三三数之剩二，五五数之剩三，七七数之剩二，问物几何？"秦九韶给出了系统化的算法——"大衍求一术"，通过辗转相除求出模数的最小公倍数和对应的乘率，从而构造出通解。这一算法与现代数论中的中国剩余定理（Chinese Remainder Theorem）完全等价。书中还包含高次方程数值解法（"正负开方术"），可求任意次方程的数值解。',
+                value: '大衍求一术是数论领域的重大成就，被国际数学界命名为"中国剩余定理"。秦九韶的高次方程数值解法也比欧洲的霍纳法早约600年。',
+                isObscure: false,
+                refs: '秦九韶《数书九章》（1247年），共18卷81题。'
+            }, {
+                id: 15,
+                year: 1261,
+                yearDisplay: '公元1261年',
+                dynasty: '南宋',
+                title: '杨辉三角——二项式系数排列',
+                category: '数学',
+                figure: '杨辉',
+                brief: '详细记载了二项式展开系数的三角形排列，比欧洲帕斯卡三角早约400年。',
+                principle: '杨辉在《详解九章算法》中记载了一个三角形数表，其中每个数字等于其上方两数之和，这正是(a+b)ⁿ展开后各项系数的排列。杨辉明确标注此图"出释锁算书，贾宪用此术"，说明早在北宋贾宪就已发现这一规律（约公元1050年）。杨辉三角可用于快速求解二项式展开、组合数以及开高次方。欧洲直到1654年才由帕斯卡发表了相同的三角形数表。',
+                value: '杨辉三角（贾宪三角）是组合数学的基础工具，其发现证明了宋代中国数学家对代数结构的深刻理解。杨辉还总结了"垛积术"等多种级数求和公式。',
+                isObscure: false,
+                refs: '杨辉《详解九章算法》（1261年）。贾宪原著《黄帝九章算法细草》已失传。'
+            }, {
+                id: 16,
+                year: 1280,
+                yearDisplay: '公元1280年',
+                dynasty: '元代',
+                title: '郭守敬《授时历》——弧矢割圆术与精确历法',
+                category: '天文',
+                figure: '郭守敬',
+                brief: '编制了中国古代最精确的历法，使用"弧矢割圆术"（球面三角学方法）进行计算。',
+                principle: '郭守敬在编制《授时历》时，创造性地使用了"弧矢割圆术"来处理天文数据。这一方法本质上是用近似手段解决球面三角学问题——在球面上计算天体之间的角距离。他将球面弧段近似为平面上的弧矢关系，利用勾股定理和相似三角形进行计算。虽然不如现代球面三角学精确，但在当时的观测精度下完全够用。《授时历》定回归年为365.2425日，与今日公历所用值完全相同，但早了约300年。',
+                value: '《授时历》是中国古代历法的顶峰，其精度在当时的世界上遥遥领先。弧矢割圆术展示了在没有完整球面三角学体系的情况下，中国天文学家如何用独创的数学方法解决实际问题。',
+                isObscure: false,
+                refs: '《元史·历志》详细记载了《授时历》的编制方法和数据。'
+            }, {
+                id: 17,
+                year: 1300,
+                yearDisplay: '约公元13-14世纪',
+                dynasty: '元代',
+                title: '李冶"天元术"——代数学符号化',
+                category: '数学',
+                figure: '李冶',
+                brief: '创立"天元术"，用统一符号表示未知数并建立方程，是中国代数符号化的里程碑。',
+                principle: '天元术的核心思想是：设"天元"（即未知数x），将实际问题转化为代数方程。李冶在《测圆海镜》中，用"元"字表示一次项，在其旁边标记系数，通过位置来表示各项的次数——这是半符号化的代数表达。例如，"立天元一为某某"即"设x为某值"。通过天元术，可以列出高次方程并求解。这比之前全靠文字描述的代数方法前进了一大步，是中国数学走向符号化的重要尝试。',
+                value: '天元术是中国代数学发展的关键一步，表明中国数学家已经开始有意识地进行代数抽象和符号化。李冶的《测圆海镜》是13世纪世界数学的杰作。',
+                isObscure: true,
+                refs: '李冶《测圆海镜》（1248年）、《益古演段》（1259年）。'
+            }, {
+                id: 18,
+                year: 1584,
+                yearDisplay: '公元1584年',
+                dynasty: '明代',
+                title: '朱载堉十二平均律——数学精准定音',
+                category: '物理',
+                figure: '朱载堉',
+                brief: '用数学方法精确计算出十二平均律，早于欧洲，解决了音乐转调的根本难题。',
+                principle: '十二平均律的核心是将一个八度音程均匀分为12个半音，每个半音的频率比值为2^(1/12)≈1.059463。朱载堉在《律学新说》中，利用珠算开方，精确计算出了这个比值——他计算了2的12次方根，得到了小数点后25位的精确值。具体做法是：先求2的平方根（得1.4142135……），再求其平方根（得1.1892071……），再求其立方根，最终得到2^(1/12)。这个纯数学计算完全绕过了传统的三分损益法，使任意调性转换成为可能。欧洲直到约160年后才由巴赫等人推广十二平均律。',
+                value: '朱载堉的十二平均律是音乐声学与数学的完美结合，被李约瑟称为"中国对世界音乐最伟大的贡献"。他用算盘完成了极其复杂的开方运算，展示了数学工具的实用价值。',
+                isObscure: true,
+                refs: '朱载堉《律学新说》（1584年）、《律吕精义》。'
+            }, {
+                id: 19,
+                year: 1592,
+                yearDisplay: '公元1592年',
+                dynasty: '明代',
+                title: '程大位《算法统宗》——珠算集大成',
+                category: '算学',
+                figure: '程大位',
+                brief: '全面总结了珠算算法，使珠算成为全民普及的计算工具，影响东亚数百年。',
+                principle: '《算法统宗》共17卷，收录了595个应用问题，全面系统地介绍了珠算的口诀和算法，包括加减乘除、开方、以及各种实用算术。程大位将珠算口诀规范化、系统化（如"三下五除二""四退六进一"等），使珠算成为一种高效、易学的计算技术。书中还包含了大量歌诀，便于记忆和传播。珠算的核心是"五升十进制"——上珠每颗代表5，下珠每颗代表1，这与筹算的位值制一脉相承。',
+                value: '《算法统宗》是中国珠算的经典教科书，刊行后风行全国并传入日本、朝鲜、越南，深刻影响了东亚地区的数学教育和商业计算。珠算至今仍在使用。',
+                isObscure: false,
+                refs: '程大位《算法统宗》（1592年），"珠算宗师"程大位被誉为"中国珠算之父"。'
+            }, {
+                id: 20,
+                year: 1607,
+                yearDisplay: '公元1607年',
+                dynasty: '明代',
+                title: '徐光启与《几何原本》翻译',
+                category: '数学',
+                figure: '徐光启、利玛窦',
+                brief: '将欧几里得《几何原本》前六卷译为中文，开创中西数学交流先河。',
+                principle: '徐光启与意大利传教士利玛窦合作，将欧几里得《几何原本》（Elements）的前六卷翻译为中文。徐光启创造了许多沿用至今的几何学术语，如"点""线""面""角""三角形""平行线""直角""锐角""钝角"等。他深刻理解了几何学的逻辑演绎体系，在序言中写道："此书有四不必：不必疑、不必揣、不必试、不必改。"高度评价了几何学的严谨性。',
+                value: '《几何原本》的翻译标志着中国数学开始系统接触西方数学体系。徐光启创造的几何术语大多沿用至今，影响深远。他提出的"欲求超胜，必须会通"的中西融合思想极具远见。',
+                isObscure: false,
+                refs: '徐光启、利玛窦合译《几何原本》（1607年刊行）。'
+            }, {
+                id: 21,
+                year: 1774,
+                yearDisplay: '公元1774年',
+                dynasty: '清代',
+                title: '明安图"割圆连比例"——幂级数展开',
+                category: '数学',
+                figure: '明安图（蒙古族数学家）',
+                brief: '独立推导出三角函数的幂级数展开式，在无穷级数领域达到世界先进水平。',
+                principle: '明安图在《割圆密率捷法》中，独立推导出了sin(x)、cos(x)等三角函数的幂级数展开式。他使用"割圆连比例"方法（一种几何-代数结合的方法），将圆弧不断细分，利用相似三角形和比例关系，最终导出无穷级数。例如，他得到了sin(x)=x-x³/3!+x⁵/5!-……的展开式。他还求出了π的无穷级数表达。这些工作表明，在没有微积分工具的情况下，中国数学家也能通过独创的几何-代数方法触及无穷级数的核心。',
+                value: '明安图的幂级数工作是18世纪世界数学的前沿成果，证明了中国传统数学在无穷级数领域的高度创造力。他是中国数学史上一位被严重低估的天才。',
+                isObscure: true,
+                refs: '明安图《割圆密率捷法》（1774年完成，其子明新续成）。'
+            }, {
+                id: 22,
+                year: 1840,
+                yearDisplay: '约公元19世纪',
+                dynasty: '清代',
+                title: '李善兰"尖锥术"——微积分前夜',
+                category: '数学',
+                figure: '李善兰',
+                brief: '创立"尖锥术"求面积和体积，独立触及积分学思想，并翻译大量西方科学著作。',
+                principle: '李善兰在《方圆阐幽》中创立了"尖锥术"——将曲线下的面积视为无数个尖锥形细条之和，通过求这些尖锥面积的总和来计算积分。这本质上是定积分的思想。他用尖锥术成功求出了多种曲线围成的面积，以及旋转体的体积。虽然李善兰当时没有接触到完整的微积分体系，但他的方法已经触及了积分学的核心。此后他翻译了《代数学》《重学》等西方科学著作，创造了"代数""函数""微分""积分"等大量科学术语。',
+                value: '李善兰的尖锥术是中国传统数学向现代数学过渡的重要标志。他创造的科学译名大多沿用至今，对中国现代科学语言的形成做出了奠基性贡献。',
+                isObscure: true,
+                refs: '李善兰《方圆阐幽》（1845年），以及他与伟烈亚力合译的《代微积拾级》（1859年）。'
+            }];
+
+            // ==================== 状态管理 ====================
+            let currentFilter = 'all';
+            let currentSearch = '';
+            let highlightObscure = true;
+            let currentModalIndex = -1;
+            let filteredIndices = []; // 当前筛选+搜索后的数据索引列表
+
+            // ==================== DOM引用 ====================
+            const timelineContainer = document.getElementById('timelineContainer');
+            const filterGroup = document.getElementById('filterGroup');
+            const searchInput = document.getElementById('searchInput');
+            const searchClear = document.getElementById('searchClear');
+            const obscureToggle = document.getElementById('obscureToggle');
+            const eraJump = document.getElementById('eraJump');
+            const noResults = document.getElementById('noResults');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalDialog = document.getElementById('modalDialog');
+            const modalClose = document.getElementById('modalClose');
+            const modalPrev = document.getElementById('modalPrev');
+            const modalNext = document.getElementById('modalNext');
+            const backToTop = document.getElementById('backToTop');
+            const controlsBar = document.getElementById('controls');
+
+            // ==================== 初始化时间线 ====================
+            function buildTimeline() {
+                // 清除现有节点（保留时间线装饰线）
+                const existingItems = timelineContainer.querySelectorAll('.tl-item');
+                existingItems.forEach(el => el.remove());
+
+                timelineData.forEach((data, index) => {
+                    const side = index % 2 === 0 ? 'left' : 'right';
+                    const itemEl = document.createElement('div');
+                    itemEl.className = `tl-item ${side}`;
+                    itemEl.dataset.index = index;
+                    itemEl.dataset.category = data.category;
+                    itemEl.dataset.year = data.year;
+                    itemEl.dataset.dynasty = data.dynasty;
+                    itemEl.dataset.title = data.title;
+                    itemEl.dataset.figure = data.figure;
+                    itemEl.dataset.obscure = data.isObscure ? '1' : '0';
+                    itemEl.dataset.searchText =
+                        `${data.title} ${data.figure} ${data.dynasty} ${data.brief} ${data.principle} ${data.category}`.toLowerCase();
+
+                    // 圆点
+                    let dotClass = 'tl-dot';
+                    if (data.category === '数学') dotClass += ' dot-math-type';
+                    if (data.category === '天文') dotClass += ' dot-astronomy-type';
+                    if (data.category === '物理') dotClass += ' dot-physics-type';
+                    if (data.category === '算学') dotClass += ' dot-calc-type';
+                    if (data.isObscure && highlightObscure) dotClass += ' dot-obscure-highlight';
+
+                    // 标签
+                    let tagsHTML = `<span class="card-tag tag-category">${data.category}</span>`;
+                    if (data.isObscure) {
+                        tagsHTML += `<span class="card-tag tag-obscure">✦ 冷门瑰宝</span>`;
+                    }
+
+                    itemEl.innerHTML = `
+                <div class="tl-dot-wrap">
+                  <div class="${dotClass}" data-index="${index}" title="${data.title}"></div>
+                </div>
+                <div class="tl-card" data-index="${index}">
+                  <div class="card-era">${data.yearDisplay} · ${data.dynasty}</div>
+                  <div class="card-title">${data.title}</div>
+                  <div class="card-figure">${data.figure ? '👤 ' + data.figure : ''}</div>
+                  <div class="card-brief">${data.brief}</div>
+                  <div class="card-tags">${tagsHTML}</div>
+                  <div class="card-click-hint">点击查看原理详解 →</div>
+                </div>
+              `;
+                    timelineContainer.appendChild(itemEl);
+                });
+
+                // 更新统计数据
+                updateStats();
+                // 应用当前筛选
+                applyAllFilters();
+                // 滚动触发可见性
+                triggerVisibilityCheck();
+            }
+
+            function updateStats() {
+                const total = timelineData.length;
+                const obscureCount = timelineData.filter(d => d.isObscure).length;
+                document.getElementById('statTotal').textContent = total;
+                document.getElementById('statObscure').textContent = obscureCount;
+                // 更新筛选按钮计数
+                document.getElementById('countAll').textContent = `(${total})`;
+                document.getElementById('countMath').textContent =
+                    `(${timelineData.filter(d => d.category === '数学').length})`;
+                document.getElementById('countAstronomy').textContent =
+                    `(${timelineData.filter(d => d.category === '天文').length})`;
+                document.getElementById('countPhysics').textContent =
+                    `(${timelineData.filter(d => d.category === '物理').length})`;
+                document.getElementById('countCalc').textContent =
+                    `(${timelineData.filter(d => d.category === '算学').length})`;
+            }
+
+            function applyAllFilters() {
+                const items = timelineContainer.querySelectorAll('.tl-item');
+                filteredIndices = [];
+                let visibleCount = 0;
+
+                items.forEach(item => {
+                    const index = parseInt(item.dataset.index);
+                    const category = item.dataset.category;
+                    const searchText = item.dataset.searchText;
+                    const isObscure = item.dataset.obscure === '1';
+
+                    let showByFilter = (currentFilter === 'all') || (category === currentFilter);
+                    let showBySearch = true;
+                    if (currentSearch.trim()) {
+                        const keywords = currentSearch.trim().toLowerCase().split(/\s+/);
+                        showBySearch = keywords.every(kw => searchText.includes(kw));
+                    }
+
+                    if (showByFilter && showBySearch) {
+                        item.classList.remove('hidden-by-filter', 'hidden-by-search');
+                        filteredIndices.push(index);
+                        visibleCount++;
+                        // 更新圆点高亮
+                        const dot = item.querySelector('.tl-dot');
+                        if (dot && isObscure && highlightObscure) {
+                            dot.classList.add('dot-obscure-highlight');
+                        } else if (dot && !isObscure) {
+                            dot.classList.remove('dot-obscure-highlight');
+                        }
+                        if (dot && isObscure && !highlightObscure) {
+                            dot.classList.remove('dot-obscure-highlight');
+                        }
+                    } else if (!showByFilter) {
+                        item.classList.add('hidden-by-filter');
+                        item.classList.remove('hidden-by-search');
+                    } else {
+                        item.classList.remove('hidden-by-filter');
+                        item.classList.add('hidden-by-search');
+                    }
+                });
+
+                // 搜索高亮
+                if (currentSearch.trim()) {
+                    items.forEach(item => {
+                        if (!item.classList.contains('hidden-by-filter') && !item.classList
+                            .contains('hidden-by-search')) {
+                            const card = item.querySelector('.tl-card');
+                            if (card) card.classList.add('search-highlight');
+                        } else {
+                            const card = item.querySelector('.tl-card');
+                            if (card) card.classList.remove('search-highlight');
+                        }
+                    });
+                } else {
+                    items.forEach(item => {
+                        const card = item.querySelector('.tl-card');
+                        if (card) card.classList.remove('search-highlight');
+                    });
+                }
+
+                // 更新空状态
+                if (visibleCount === 0) {
+                    noResults.classList.add('visible');
+                } else {
+                    noResults.classList.remove('visible');
+                }
+
+                // 更新冷门圆点
+                updateObscureDots();
+            }
+
+            function updateObscureDots() {
+                const dots = timelineContainer.querySelectorAll('.tl-dot');
+                dots.forEach(dot => {
+                    const index = parseInt(dot.dataset.index);
+                    if (index >= 0 && index < timelineData.length) {
+                        if (timelineData[index].isObscure && highlightObscure) {
+                            dot.classList.add('dot-obscure-highlight');
+                        } else {
+                            dot.classList.remove('dot-obscure-highlight');
+                        }
+                    }
+                });
+            }
+
+            // ==================== 可见性检测（滚动动画） ====================
+            function triggerVisibilityCheck() {
+                const items = timelineContainer.querySelectorAll('.tl-item:not(.hidden-by-filter):not(.hidden-by-search)');
+                items.forEach(item => {
+                    const rect = item.getBoundingClientRect();
+                    const windowHeight = window.innerHeight;
+                    if (rect.top < windowHeight * 0.85 && rect.bottom > 0) {
+                        item.classList.add('visible');
+                    }
+                });
+            }
+
+            // ==================== 弹窗逻辑 ====================
+            function openModal(dataIndex) {
+                if (dataIndex < 0 || dataIndex >= timelineData.length) return;
+                currentModalIndex = dataIndex;
+                const data = timelineData[dataIndex];
+
+                document.getElementById('modalCategory').textContent = `${data.category} · ${data.yearDisplay} · ${data.dynasty}`;
+                document.getElementById('modalTitle').textContent = data.title;
+                document.getElementById('modalEraFigure').textContent = data.figure ? `📜 ${data.figure}` : '';
+                document.getElementById('modalBody').innerHTML = `
+              <div class="modal-section">
+                <h4>📖 概述</h4>
+                <p>${data.brief}</p>
+              </div>
+              <div class="modal-section">
+                <h4>🔬 技术原理</h4>
+                <p>${data.principle}</p>
+              </div>
+              <div class="modal-section">
+                <h4>💎 历史价值</h4>
+                <p>${data.value}</p>
+                ${data.isObscure ? '<div class="highlight-box">✨ <strong>冷门瑰宝：</strong>这是一项常被忽视的中国古代科技成就，它证明了中国古代科学不仅有经验积累，更有深刻的算法思维和理论创新。</div>' : ''}
+              </div>
+              ${data.refs ? `<div class="modal-section"><h4>📚 史料出处</h4><p style="font-size:0.8rem;color:#8b7355;">${data.refs}</p></div>` : ''}
+            `;
+
+                // 更新导航按钮
+                updateModalNav();
+
+                // 显示弹窗
+                modalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                modalDialog.scrollTop = 0;
+
+                // 高亮对应时间线节点
+                highlightTimelineNode(dataIndex);
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+                currentModalIndex = -1;
+                // 移除所有高亮
+                document.querySelectorAll('.tl-card.modal-active-highlight').forEach(card => {
+                    card.classList.remove('modal-active-highlight');
+                    card.style.outline = '';
+                });
+            }
+
+            function updateModalNav() {
+                // 在filteredIndices中查找当前位置
+                const posInFiltered = filteredIndices.indexOf(currentModalIndex);
+                modalPrev.disabled = posInFiltered <= 0;
+                modalNext.disabled = posInFiltered >= filteredIndices.length - 1 || posInFiltered < 0;
+            }
+
+            function navigateModal(direction) {
+                const posInFiltered = filteredIndices.indexOf(currentModalIndex);
+                if (posInFiltered < 0) return;
+                const newPos = posInFiltered + direction;
+                if (newPos >= 0 && newPos < filteredIndices.length) {
+                    openModal(filteredIndices[newPos]);
+                }
+            }
+
+            function highlightTimelineNode(dataIndex) {
+                // 移除旧高亮
+                document.querySelectorAll('.tl-card.modal-active-highlight').forEach(card => {
+                    card.classList.remove('modal-active-highlight');
+                    card.style.outline = '';
+                });
+                // 添加新高亮
+                const card = document.querySelector(`.tl-card[data-index="${dataIndex}"]`);
+                if (card) {
+                    card.classList.add('modal-active-highlight');
+                    card.style.outline = '3px solid #d4a040';
+                    card.style.outlineOffset = '4px';
+                    // 滚动到可见
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
+            // ==================== 事件绑定 ====================
+            // 筛选按钮
+            filterGroup.addEventListener('click', (e) => {
+                const btn = e.target.closest('.filter-btn');
+                if (!btn) return;
+                const filter = btn.dataset.filter;
+                if (!filter) return;
+
+                currentFilter = filter;
+                filterGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyAllFilters();
+                triggerVisibilityCheck();
+            });
+
+            // 搜索
+            let searchTimeout;
+            searchInput.addEventListener('input', () => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    currentSearch = searchInput.value;
+                    if (currentSearch.trim()) {
+                        searchClear.classList.add('visible');
+                    } else {
+                        searchClear.classList.remove('visible');
+                    }
+                    applyAllFilters();
+                    triggerVisibilityCheck();
+                    // 自动滚动到第一个匹配项
+                    if (currentSearch.trim() && filteredIndices.length > 0) {
+                        const firstCard = document.querySelector(`.tl-card[data-index="${filteredIndices[0]}"]`);
+                        if (firstCard) {
+                            firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                }, 300);
+            });
+            searchClear.addEventListener('click', () => {
+                searchInput.value = '';
+                currentSearch = '';
+                searchClear.classList.remove('visible');
+                applyAllFilters();
+                triggerVisibilityCheck();
+                searchInput.focus();
+            });
+
+            // 冷门瑰宝切换
+            obscureToggle.addEventListener('click', () => {
+                highlightObscure = !highlightObscure;
+                if (highlightObscure) {
+                    obscureToggle.classList.add('active');
+                } else {
+                    obscureToggle.classList.remove('active');
+                }
+                updateObscureDots();
+            });
+            // 初始状态
+            obscureToggle.classList.add('active');
+
+            // 年代跳转
+            eraJump.addEventListener('click', (e) => {
+                const btn = e.target.closest('.era-btn');
+                if (!btn) return;
+                const era = btn.dataset.era;
+                if (!era) return;
+
+                // 根据朝代查找第一个匹配的数据项
+                let targetIndex = -1;
+                const eraRanges = {
+                    '先秦': { max: -200 },
+                    '汉魏': { min: -200, max: 600 },
+                    '隋唐': { min: 580, max: 960 },
+                    '宋元': { min: 960, max: 1370 },
+                    '明清': { min: 1368, max: 2000 },
+                };
+                const range = eraRanges[era];
+                if (range) {
+                    for (let i = 0; i < timelineData.length; i++) {
+                        const yr = timelineData[i].year;
+                        if (range.min !== undefined && yr < range.min) continue;
+                        if (range.max !== undefined && yr > range.max) continue;
+                        targetIndex = i;
+                        break;
+                    }
+                }
+                if (targetIndex >= 0) {
+                    // 临时切换到全部筛选以显示目标
+                    const wasFilter = currentFilter;
+                    if (currentFilter !== 'all') {
+                        currentFilter = 'all';
+                        filterGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove(
+                            'active'));
+                        const allBtn = filterGroup.querySelector('[data-filter="all"]');
+                        if (allBtn) allBtn.classList.add('active');
+                    }
+                    applyAllFilters();
+                    triggerVisibilityCheck();
+                    const card = document.querySelector(`.tl-card[data-index="${targetIndex}"]`);
+                    if (card) {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        card.classList.add('search-highlight');
+                        setTimeout(() => card.classList.remove('search-highlight'), 2000);
+                    }
+                    // 恢复筛选
+                    if (wasFilter !== 'all') {
+                        setTimeout(() => {
+                            currentFilter = wasFilter;
+                            filterGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove(
+                                'active'));
+                            const targetBtn = filterGroup.querySelector(`[data-filter="${wasFilter}"]`);
+                            if (targetBtn) targetBtn.classList.add('active');
+                            applyAllFilters();
+                            triggerVisibilityCheck();
+                        }, 800);
+                    }
+                }
+                // 按钮动画
+                btn.classList.add('highlight-pulse');
+                setTimeout(() => btn.classList.remove('highlight-pulse'), 600);
+            });
+
+            // 时间线节点点击（通过事件委托）
+            timelineContainer.addEventListener('click', (e) => {
+                const card = e.target.closest('.tl-card');
+                const dot = e.target.closest('.tl-dot');
+                let index = -1;
+                if (card) {
+                    index = parseInt(card.dataset.index);
+                } else if (dot) {
+                    index = parseInt(dot.dataset.index);
+                }
+                if (index >= 0 && index < timelineData.length) {
+                    openModal(index);
+                }
+            });
+
+            // 弹窗关闭
+            modalClose.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) closeModal();
+            });
+            modalPrev.addEventListener('click', () => navigateModal(-1));
+            modalNext.addEventListener('click', () => navigateModal(1));
+
+            // 键盘导航
+            document.addEventListener('keydown', (e) => {
+                if (!modalOverlay.classList.contains('open')) return;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') navigateModal(-1);
+                if (e.key === 'ArrowRight') navigateModal(1);
+            });
+
+            // 滚动事件
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        triggerVisibilityCheck();
+                        // 回到顶部按钮
+                        if (window.scrollY > 400) {
+                            backToTop.classList.add('visible');
+                        } else {
+                            backToTop.classList.remove('visible');
+                        }
+                        // 控制栏阴影
+                        if (window.scrollY > 20) {
+                            controlsBar.classList.add('scrolled');
+                        } else {
+                            controlsBar.classList.remove('scrolled');
+                        }
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            });
+
+            // 回到顶部
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ==================== 启动 ====================
+            function init() {
+                buildTimeline();
+                // 初始显示所有可见项
+                setTimeout(() => {
+                    triggerVisibilityCheck();
+                }, 150);
+                // 初始检查滚动位置
+                if (window.scrollY > 400) backToTop.classList.add('visible');
+                if (window.scrollY > 20) controlsBar.classList.add('scrolled');
+            }
+
+            // DOM加载完成后初始化
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            console.log('%c🏮 中国古代数理科技时间线已就绪 %c| %c数理之光 %c✨',
+                'color:#8b2500;font-size:1.1rem;',
+                '',
+                'color:#b8860b;font-weight:bold;',
+                'color:#d4641a;');
+            console.log('%c📊 收录 %c' + timelineData.length + '%c 项科技成果 | ✨ %c' + timelineData.filter(d => d
+                .isObscure).length + '%c 项冷门瑰宝',
+                '', 'font-weight:bold;color:#5a3a15;', '', 'font-weight:bold;color:#d4641a;', '');
+            console.log('%c💡 提示：点击时间线节点查看原理详解 | 使用顶部筛选和搜索 | 点击"冷门瑰宝"高亮被忽视的成就',
+                'color:#6b5640;font-style:italic;');
+        })();
+    </script>
+</body>
+</html>
